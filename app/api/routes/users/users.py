@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException,status
+from fastapi import APIRouter, Depends, HTTPException, status
 from app.api.dependencies import get_user_repository
 from app.repositories.users import UserRepository
 from app.consts.http_codes import NOT_FOUND
@@ -11,14 +11,14 @@ def get_by_login(
     login: str,
     repo: UserRepository = Depends(get_user_repository),
 ):
+    if login is None or login == '':
+        return {
+            "error": "Login is empty"
+        }
+
     user = repo.get_by_login(login=login)
 
     if user is None:
-        # raise HTTPException(
-        #     status_code=NOT_FOUND,
-        #     detail="User not found"
-        # )
-
         return {
             "result": "User not found"
         }
